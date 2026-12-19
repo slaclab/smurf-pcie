@@ -8,7 +8,6 @@
 # contained in the LICENSE.txt file.
 # ----------------------------------------------------------------------------
 # The following environment variables are required for this process:
-# secrets.CONDA_UPLOAD_TOKEN_TAG
 # secrets.GH_TOKEN
 
 name: CI Workflow
@@ -40,18 +39,6 @@ jobs:
     with:
       version: '1.0.0'
     secrets:
-      GH_TOKEN: ${{ secrets.GH_TOKEN }}
-
-# ----------------------------------------------------------------------------
-
-  conda_build_proj:
-    needs: [test_and_document]
-    uses: slaclab/ruckus/.github/workflows/conda_build_proj.yml@main
-    with:
-      version: '1.0.0'
-      gitub_repo: ${{ github.repository }}
-    secrets:
-      CONDA_UPLOAD_TOKEN_TAG: ${{ secrets.CONDA_UPLOAD_TOKEN_TAG }}
       GH_TOKEN: ${{ secrets.GH_TOKEN }}
 
 # ----------------------------------------------------------------------------
